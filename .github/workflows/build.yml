@@ -11,6 +11,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Unzip source
+        run: |
+          if [ ! -f settings.gradle ]; then
+            unzip -o ./*.zip -x '.github/*'
+          fi
+          if [ ! -f settings.gradle ]; then
+            f=$(find . -name settings.gradle -print -quit)
+            test -n "$f" || { echo "No settings.gradle found. Upload El-Silbon-source.zip to the repo."; exit 1; }
+            cp -r "$(dirname "$f")"/. .
+          fi
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
